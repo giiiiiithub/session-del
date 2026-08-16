@@ -1,0 +1,121 @@
+[
+  {
+    "file": "ui-workspace",
+    "name": "inject: add remote",
+    "anchor": "\t\tconst inject = [\n\t\t\t\"slots\",\n\t\t\t\"sessions\",\n\t\t\t\"workspaces\",\n\t\t\t\"locale\"\n\t\t];",
+    "replacement": "\t\tconst inject = [\n\t\t\t\"slots\",\n\t\t\t\"sessions\",\n\t\t\t\"workspaces\",\n\t\t\t\"locale\",\n\t\t\t\"remote\"\n\t\t];",
+    "marker": "\"remote\"\n\t\t];"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "SessionNodeItem: add onDelete prop",
+    "anchor": "function SessionNodeItem({ node, currentId, now, onOpen, onRename, onFork, onArchive, drag, flat = false, t }) {",
+    "replacement": "function SessionNodeItem({ node, currentId, now, onOpen, onRename, onFork, onArchive, onDelete, drag, flat = false, t }) {",
+    "marker": "onArchive, onDelete, drag"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "session menu: add 删除 item",
+    "anchor": "{\n\t\t\t\t\tid: \"archive\",\n\t\t\t\t\tlabel: t(\"menu.archiveSession\"),\n\t\t\t\t\ticon: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconArchiveOutline20, { size: 16 })\n\t\t\t\t}\n\t\t\t];",
+    "replacement": "{\n\t\t\t\t\tid: \"archive\",\n\t\t\t\t\tlabel: t(\"menu.archiveSession\"),\n\t\t\t\t\ticon: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconArchiveOutline20, { size: 16 })\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tid: \"delete\",\n\t\t\t\t\tlabel: t(\"menu.deleteSession\"),\n\t\t\t\t\ticon: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconTrashOutline16, {})\n\t\t\t\t}\n\t\t\t];",
+    "marker": "label: t(\"menu.deleteSession\"),"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "session menu onSelect: wire delete",
+    "anchor": "if (id === \"archive\") onArchive(node.id);",
+    "replacement": "if (id === \"archive\") onArchive(node.id);\n\t\t\t\t\t\t\t\t\tif (id === \"delete\") onDelete(node.id, row.title);",
+    "marker": "onDelete(node.id, row.title)"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "SessionTree: add onSessionDelete prop",
+    "anchor": "function SessionTree({ useSessions, startSession, open, forkSession, workspaces, archivedSessionIds, onRenameRequest, onDeleteRequest, onSessionRename, onSessionArchive, insertWorkspaceBefore,",
+    "replacement": "function SessionTree({ useSessions, startSession, open, forkSession, workspaces, archivedSessionIds, onRenameRequest, onDeleteRequest, onSessionRename, onSessionArchive, onSessionDelete, insertWorkspaceBefore,",
+    "marker": "onSessionArchive, onSessionDelete, insertWorkspaceBefore"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "FlatList: add onSessionDelete prop",
+    "anchor": "function FlatList({ useSessions, open, forkSession, onSessionRename, onSessionArchive, archivedSessionIds,",
+    "replacement": "function FlatList({ useSessions, open, forkSession, onSessionRename, onSessionArchive, onSessionDelete, archivedSessionIds,",
+    "marker": "onSessionArchive, onSessionDelete, archivedSessionIds"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "SessionTree row: pass onDelete",
+    "anchor": "onRename: onSessionRename,\n\t\t\t\t\t\t\t\t\t\t\tonFork: forkSession,\n\t\t\t\t\t\t\t\t\t\t\tonArchive: onSessionArchive,\n\t\t\t\t\t\t\t\t\t\t\tdrag: {",
+    "replacement": "onRename: onSessionRename,\n\t\t\t\t\t\t\t\t\t\t\tonFork: forkSession,\n\t\t\t\t\t\t\t\t\t\t\tonArchive: onSessionArchive,\n\t\t\t\t\t\t\t\t\t\t\tonDelete: onSessionDelete,\n\t\t\t\t\t\t\t\t\t\t\tdrag: {",
+    "marker": "onArchive: onSessionArchive,\n\t\t\t\t\t\t\t\t\t\t\tonDelete: onSessionDelete,"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "FlatList row: pass onDelete",
+    "anchor": "onRename: onSessionRename,\n\t\t\t\t\t\t\tonFork: forkSession,\n\t\t\t\t\t\t\tonArchive: onSessionArchive,\n\t\t\t\t\t\t\tflat: true,",
+    "replacement": "onRename: onSessionRename,\n\t\t\t\t\t\t\tonFork: forkSession,\n\t\t\t\t\t\t\tonArchive: onSessionArchive,\n\t\t\t\t\t\t\tonDelete: onSessionDelete,\n\t\t\t\t\t\t\tflat: true,",
+    "marker": "onArchive: onSessionArchive,\n\t\t\t\t\t\t\tonDelete: onSessionDelete,"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "FlatList call site: pass onSessionDelete",
+    "anchor": "onSessionRename,\n\t\t\t\t\t\t\tonSessionArchive,\n\t\t\t\t\t\t\tarchivedSessionIds,",
+    "replacement": "onSessionRename,\n\t\t\t\t\t\t\tonSessionArchive,\n\t\t\t\t\t\t\tonSessionDelete,\n\t\t\t\t\t\t\tarchivedSessionIds,",
+    "marker": "onSessionArchive,\n\t\t\t\t\t\t\tonSessionDelete,"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "SessionTree call site: pass onSessionDelete",
+    "anchor": "onSessionRename,\n\t\t\t\t\t\t\tonSessionArchive,\n\t\t\t\t\t\t\tforkSession,",
+    "replacement": "onSessionRename,\n\t\t\t\t\t\t\tonSessionArchive,\n\t\t\t\t\t\t\tonSessionDelete,\n\t\t\t\t\t\t\tforkSession,",
+    "marker": "onSessionArchive,\n\t\t\t\t\t\t\tonSessionDelete,\n\t\t\t\t\t\t\tforkSession,"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "WorkspaceBrowser: add deleteSession prop",
+    "anchor": "deleteWorkspace, insertWorkspaceBefore, archiveSession, insertSessionBefore, createWorkspace, searchSessions, searchResultLimit,",
+    "replacement": "deleteWorkspace, insertWorkspaceBefore, archiveSession, deleteSession, insertSessionBefore, createWorkspace, searchSessions, searchResultLimit,",
+    "marker": "archiveSession, deleteSession, insertSessionBefore"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "BrowserRoot: session delete state + handlers",
+    "anchor": "\t\t\tconst onSessionArchive = (sessionId) => {\n\t\t\t\tarchiveSession(sessionId).catch((reason) => {\n\t\t\t\t\tconsole.warn(\"session archive rejected:\", reason);\n\t\t\t\t});\n\t\t\t};",
+    "replacement": "\t\t\tconst onSessionArchive = (sessionId) => {\n\t\t\t\tarchiveSession(sessionId).catch((reason) => {\n\t\t\t\t\tconsole.warn(\"session archive rejected:\", reason);\n\t\t\t\t});\n\t\t\t};\n\t\t\tconst [sessionDeleteTarget, setSessionDeleteTarget] = (0, react.useState)(null);\n\t\t\tconst [sessionDeleting, setSessionDeleting] = (0, react.useState)(false);\n\t\t\tconst [sessionDeleteError, setSessionDeleteError] = (0, react.useState)(null);\n\t\t\tconst onSessionDelete = (sessionId, title) => {\n\t\t\t\tsetSessionDeleteError(null);\n\t\t\t\tsetSessionDeleteTarget({ sessionId, title });\n\t\t\t};\n\t\t\tconst closeSessionDelete = () => {\n\t\t\t\tif (sessionDeleting) return;\n\t\t\t\tsetSessionDeleteTarget(null);\n\t\t\t\tsetSessionDeleteError(null);\n\t\t\t};\n\t\t\tconst confirmSessionDelete = () => {\n\t\t\t\tif (sessionDeleting || sessionDeleteTarget === null) return;\n\t\t\t\tsetSessionDeleting(true);\n\t\t\t\tsetSessionDeleteError(null);\n\t\t\t\tdeleteSession(sessionDeleteTarget.sessionId, sessionDeleteTarget.title).then(() => {\n\t\t\t\t\tsetSessionDeleting(false);\n\t\t\t\t\tsetSessionDeleteTarget(null);\n\t\t\t\t}).catch((reason) => {\n\t\t\t\t\tsetSessionDeleting(false);\n\t\t\t\t\tsetSessionDeleteError(reason instanceof Error ? reason.message : String(reason));\n\t\t\t\t});\n\t\t\t};",
+    "marker": "const [sessionDeleteTarget, setSessionDeleteTarget]"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "browserInjected: deleteSession action",
+    "anchor": "\t\t\t\tarchiveSession: async (sessionId) => {\n\t\t\t\t\tawait ctx.workspaces.archiveSession(sessionId);\n\t\t\t\t},",
+    "replacement": "\t\t\t\tarchiveSession: async (sessionId) => {\n\t\t\t\t\tawait ctx.workspaces.archiveSession(sessionId);\n\t\t\t\t},\n\t\t\t\tdeleteSession: async (sessionId, title) => {\n\t\t\t\t\tconst remote = ctx.remote;\n\t\t\t\t\tconst namespace = remote?.namespaces?.get(\"session-del\")?.service;\n\t\t\t\t\tif (namespace === void 0) throw new Error(\"session-del Remote namespace is not mounted (plugin missing or not loaded)\");\n\t\t\t\t\tconst rpc = await namespace.delete({ sessionId, ...(title !== void 0 ? { title } : {}) });\n\t\t\t\t\tif (!rpc.ok) throw new Error(rpc.error?.message ?? \"remote call failed\");\n\t\t\t\t\tconst business = rpc.value;\n\t\t\t\t\tif (!business.ok) throw new Error(business.error.message);\n\t\t\t\t\tawait Promise.allSettled([ctx.sessions.refresh(), ctx.workspaces.refresh()]);\n\t\t\t\t},",
+    "marker": "deleteSession: async (sessionId, title) => {"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "BrowserRoot: session delete confirm Modal",
+    "anchor": "children: deleteError\n\t\t\t\t\t\t})]\n\t\t\t\t\t})\n\t\t\t\t]\n\t\t\t});",
+    "replacement": "children: deleteError\n\t\t\t\t\t\t})]\n\t\t\t\t\t}),\n\t\t\t\t\t(0, react_jsx_runtime.jsxs)(_deepseek_ai_dsh_client_ui_primitives.Modal, {\n\t\t\t\t\t\topen: sessionDeleteTarget !== null,\n\t\t\t\t\t\tonClose: closeSessionDelete,\n\t\t\t\t\t\tcloseLabel: t(\"close\"),\n\t\t\t\t\t\ttitle: t(\"delete.session.title\"),\n\t\t\t\t\t\t...sessionDeleteTarget === null ? {} : { description: t(\"delete.session.desc\", { name: sessionDeleteTarget.title ?? sessionDeleteTarget.sessionId }) },\n\t\t\t\t\t\tfooter: (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [(0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.Button, {\n\t\t\t\t\t\t\tvariant: \"outline\",\n\t\t\t\t\t\t\tdisabled: sessionDeleting,\n\t\t\t\t\t\t\tonClick: closeSessionDelete,\n\t\t\t\t\t\t\tchildren: t(\"cancel\")\n\t\t\t\t\t\t}), (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.Button, {\n\t\t\t\t\t\t\tvariant: \"outline\",\n\t\t\t\t\t\t\tclassName: WorkspaceBrowser_module_css_default.deleteAction,\n\t\t\t\t\t\t\tdisabled: sessionDeleting,\n\t\t\t\t\t\t\tonClick: confirmSessionDelete,\n\t\t\t\t\t\t\tchildren: t(\"menu.deleteSession\")\n\t\t\t\t\t\t})] }),\n\t\t\t\t\t\tchildren: [sessionDeleting && (0, react_jsx_runtime.jsx)(\"div\", {\n\t\t\t\t\t\t\tclassName: WorkspaceBrowser_module_css_default.deleteStatus,\n\t\t\t\t\t\t\trole: \"status\",\n\t\t\t\t\t\t\tchildren: t(\"delete.session.pending\")\n\t\t\t\t\t\t}), sessionDeleteError !== null && (0, react_jsx_runtime.jsx)(\"div\", {\n\t\t\t\t\t\t\tclassName: WorkspaceBrowser_module_css_default.renameError,\n\t\t\t\t\t\t\trole: \"alert\",\n\t\t\t\t\t\t\tchildren: sessionDeleteError\n\t\t\t\t\t\t})]\n\t\t\t\t\t})\n\t\t\t\t]\n\t\t\t});",
+    "marker": "open: sessionDeleteTarget !== null"
+  },
+  {
+    "file": "ui-workspace",
+    "name": "zh dictionary: delete keys",
+    "anchor": "\"menu.fork\": \"分叉会话\",\n\t\t\t\"menu.archiveSession\": \"归档会话\",",
+    "replacement": "\"menu.fork\": \"分叉会话\",\n\t\t\t\"menu.archiveSession\": \"归档会话\",\n\t\t\t\"menu.deleteSession\": \"删除\",\n\t\t\t\"delete.session.title\": \"删除会话\",\n\t\t\t\"delete.session.desc\": \"会话“{name}”将移入回收站（~/.dsh/trash/sessions），不会真正删除。\",\n\t\t\t\"delete.session.pending\": \"正在删除会话…\",",
+    "marker": "\"menu.deleteSession\": \"删除\""
+  },
+  {
+    "file": "ui-workspace",
+    "name": "en dictionary: delete keys",
+    "anchor": "\"menu.fork\": \"Fork session\",\n\t\t\t\"menu.archiveSession\": \"Archive session\",",
+    "replacement": "\"menu.fork\": \"Fork session\",\n\t\t\t\"menu.archiveSession\": \"Archive session\",\n\t\t\t\"menu.deleteSession\": \"Delete\",\n\t\t\t\"delete.session.title\": \"Delete session\",\n\t\t\t\"delete.session.desc\": \"Session “{name}” will move to the trash (~/.dsh/trash/sessions). Nothing is permanently deleted.\",\n\t\t\t\"delete.session.pending\": \"Deleting session…\",",
+    "marker": "\"menu.deleteSession\": \"Delete\""
+  },
+  {
+    "file": "registry",
+    "name": "registry: unarchiveSession",
+    "anchor": "\tarchiveSession(sessionId) {\n\t\treturn this.enqueueOperation(async () => {\n\t\t\tif (this.requireState().archivedSessionIds.includes(sessionId)) return;\n\t\t\tif (!await this.sessionKnown(sessionId)) throw new WorkspaceUnknownSessionError(sessionId);\n\t\t\tconst state = this.requireState();\n\t\t\tawait this.setState({\n\t\t\t\t...state,\n\t\t\t\tarchivedSessionIds: [...state.archivedSessionIds, sessionId]\n\t\t\t});\n\t\t});\n\t}",
+    "replacement": "\tarchiveSession(sessionId) {\n\t\treturn this.enqueueOperation(async () => {\n\t\t\tif (this.requireState().archivedSessionIds.includes(sessionId)) return;\n\t\t\tif (!await this.sessionKnown(sessionId)) throw new WorkspaceUnknownSessionError(sessionId);\n\t\t\tconst state = this.requireState();\n\t\t\tawait this.setState({\n\t\t\t\t...state,\n\t\t\t\tarchivedSessionIds: [...state.archivedSessionIds, sessionId]\n\t\t\t});\n\t\t});\n\t}\n\t/**\n\t* Remove one session from the registry-global archive set (used when a\n\t* session is soft-deleted, so the set never carries dead ids). Unknown or\n\t* not-archived ids resolve without writing.\n\t* @param sessionId - The session to unarchive.\n\t* @returns resolution after durability.\n\t*/\n\tunarchiveSession(sessionId) {\n\t\treturn this.enqueueOperation(async () => {\n\t\t\tif (!this.requireState().archivedSessionIds.includes(sessionId)) return;\n\t\t\tconst state = this.requireState();\n\t\t\tawait this.setState({\n\t\t\t\t...state,\n\t\t\t\tarchivedSessionIds: state.archivedSessionIds.filter((id) => id !== sessionId)\n\t\t\t});\n\t\t});\n\t}",
+    "marker": "unarchiveSession(sessionId) {"
+  }
+]

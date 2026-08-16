@@ -1,0 +1,6 @@
+# dsh-session-del bundle patch: the host row of the soft-delete plugin.
+# Applied as one insert over the profile root; the profile's own
+# cordis.patch.yml and --patch overlays may still address this row by id.
+- insert:
+    - id: session-del
+      name: dsh-session-del
